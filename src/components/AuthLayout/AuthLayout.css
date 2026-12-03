@@ -1,0 +1,113 @@
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* Left panel: logo and page content */
+
+.left-panel {
+  background: #fff;
+  padding: 30px 7%;
+}
+
+.form-container {
+  max-width: 480px;
+  margin: 58px auto 0;
+}
+
+.back-link {
+  color: #486a63;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.eyebrow {
+  margin-top: 30px;
+  color: #00865a;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #66817a;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.login-footer {
+  text-align: center;
+  color: #718a83;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+/* Right panel: green promo block, content centred */
+
+.right-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #087348, #034c37);
+  color: white;
+  padding: 9%;
+}
+
+.decor {
+  position: absolute;
+  top: 8%;
+  left: 12%;
+  font-size: 180px;
+  color: #ffffff0d;
+  transform: rotate(-15deg);
+}
+
+.right-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  flex: none;
+  box-sizing: border-box;
+  padding: 32px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.right-content h2 {
+  color: #ffffff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: clamp(32px, 3.2vw, 50px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  text-align: center;
+  margin: 0 0 26px;
+}
+
+.right-content p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: center;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+@media (max-width: 800px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .left-panel {
+    padding: 24px;
+  }
+
+  .form-container {
+    margin-top: 40px;
+  }
+}

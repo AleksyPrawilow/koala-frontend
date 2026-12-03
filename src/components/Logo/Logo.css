@@ -1,0 +1,22 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #00784b;
+}
+
+.logo-symbol {
+  font-size: 38px;
+}
+
+.logo strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: .3px;
+}
