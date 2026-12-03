@@ -1,0 +1,98 @@
+/* Shared form styles: fields, rows, checkboxes, buttons and messages. */
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.field input {
+  width: 100%;
+  height: 49px;
+  border: 1px solid #cfddd8;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-size: 14px;
+  outline-color: #008455;
+}
+
+.field select {
+  width: 100%;
+  height: 49px;
+  padding: 0 14px;
+  border: 1px solid #cfddd8;
+  border-radius: 8px;
+  background: white;
+}
+
+.hint {
+  margin: -8px 0 18px;
+  color: #718a83;
+  font-size: 11px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: #607a73;
+}
+
+.checkbox-label input {
+  accent-color: #007f50;
+}
+
+.submit-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  background: #008250;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background: #006b43;
+}
+
+.error {
+  display: block;
+  margin-top: 6px;
+  color: #c62828;
+  font-size: 12px;
+}
+
+.success {
+  margin-top: 18px;
+  padding: 14px;
+  background: #e5f7ed;
+  border: 1px solid #7aca9e;
+  border-radius: 8px;
+  color: #006b43;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+
+@media (max-width: 440px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
