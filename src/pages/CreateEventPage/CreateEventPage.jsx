@@ -15,7 +15,7 @@ function CreateEventPage() {
 
         <div className="page-heading">
           <div>
-            <span className="page-eyebrow">Nowy konkurs</span>
+            <span className="eyebrow">Nowy konkurs</span>
             <h1>Utwórz konkurs</h1>
             <p>Wprowadź informacje potrzebne do uruchomienia nowego konkursu KOALA.</p>
           </div>

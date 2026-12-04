@@ -68,12 +68,13 @@ function RegisterForm() {
         />
       </div>
 
-      <p className="hint">Hasło powinno zawierać od 8 do 64 znaków.</p>
+      <p className="form-hint">Hasło powinno zawierać od 8 do 64 znaków.</p>
 
       <FormField id="roleId" label="Rola użytkownika" error={errors.roleId}>
         <select
           id="roleId"
           name="roleId"
+          className={errors.roleId ? "invalid" : undefined}
           value={form.roleId}
           onChange={handleChange}
         >
@@ -86,7 +87,7 @@ function RegisterForm() {
           ))}
         </select>
 
-        {rolesError && <span className="error">{rolesError}</span>}
+        {rolesError && <span className="field-error">{rolesError}</span>}
       </FormField>
 
       {isOrganiser && (
@@ -112,24 +113,24 @@ function RegisterForm() {
         <span>Akceptuję regulamin konkursu i politykę prywatności.</span>
       </label>
 
-      {errors.accepted && <span className="error">{errors.accepted}</span>}
+      {errors.accepted && <span className="field-error">{errors.accepted}</span>}
 
       <button
         type="submit"
-        className="submit-button"
+        className="btn btn-primary btn-block"
         disabled={loading || roles.length === 0}
       >
         {loading ? "Trwa rejestracja..." : "Utwórz konto →"}
       </button>
 
       {serverError && (
-        <p className="error" role="alert">
+        <p className="alert alert-error" role="alert">
           {serverError}
         </p>
       )}
 
       {success && (
-        <p className="success" role="status">
+        <p className="alert alert-success" role="status">
           Konto zostało pomyślnie utworzone!
         </p>
       )}

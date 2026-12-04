@@ -2,7 +2,7 @@
 function FieldLabel({ text, required = false }) {
   return (
     <>
-      {text} {required ? <em>*</em> : <span>opcjonalnie</span>}
+      {text} {required ? <em>*</em> : <span className="optional">opcjonalnie</span>}
     </>
   );
 }

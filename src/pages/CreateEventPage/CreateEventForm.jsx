@@ -1,8 +1,8 @@
+import FieldHint from "../../components/FormField/FieldHint";
+import FieldLabel from "../../components/FormField/FieldLabel";
 import FormField from "../../components/FormField/FormField";
 import Icon from "../../components/Icon/Icon";
 import CategoryPicker from "./CategoryPicker";
-import FieldHint from "./FieldHint";
-import FieldLabel from "./FieldLabel";
 import FormSection from "./FormSection";
 import { LIMITS } from "./limits";
 import { useCreateEventForm } from "./useCreateEventForm";
@@ -56,7 +56,7 @@ function CreateEventForm() {
           </FieldHint>
         </FormField>
 
-        <div className="two-columns">
+        <div className="form-row">
           <FormField
             label={<FieldLabel text="Kategoria uczestników" required />}
             error={errors.participantCategory}
@@ -106,7 +106,7 @@ function CreateEventForm() {
           </div>
         </div>
 
-        <div className="two-columns">
+        <div className="form-row">
           <FormField
             id="startDate"
             label={<FieldLabel text="Rozpoczęcie konkursu" required />}
@@ -155,7 +155,7 @@ function CreateEventForm() {
           </div>
         </div>
 
-        <div className="two-columns">
+        <div className="form-row">
           <FormField
             id="registrationDeadline"
             label={<FieldLabel text="Koniec rejestracji" required />}
@@ -212,22 +212,22 @@ function CreateEventForm() {
       </FormSection>
 
       {serverError && (
-        <p className="form-alert error" role="alert">
+        <p className="alert alert-error form-card-alert" role="alert">
           {serverError}
         </p>
       )}
 
       {createdEvent && (
-        <p className="form-alert success" role="status">
+        <p className="alert alert-success form-card-alert" role="status">
           Konkurs „{createdEvent.name}” został utworzony jako wersja robocza.
         </p>
       )}
 
       <div className="form-actions">
-        <button type="button" className="button ghost" onClick={resetForm}>
+        <button type="button" className="btn btn-ghost" onClick={resetForm}>
           Anuluj
         </button>
-        <button type="submit" className="button primary" disabled={loading}>
+        <button type="submit" className="btn btn-primary" disabled={loading}>
           {loading ? "Tworzenie…" : "Utwórz konkurs"}
           {!loading && <Icon name="next" />}
         </button>

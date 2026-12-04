@@ -1,113 +1,115 @@
-.page {
+/* Auth screens (login, register). Every class starts with "auth-", so nothing leaks into other views. */
+
+.auth-page {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 100vh;
 }
 
-/* Left panel: logo and page content */
+/* ---------- left: logo and form ---------- */
 
-.left-panel {
-  background: #fff;
+.auth-main {
   padding: 30px 7%;
+  background: var(--color-surface);
 }
 
-.form-container {
+.auth-logo-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.auth-content {
   max-width: 480px;
   margin: 58px auto 0;
 }
 
-.back-link {
-  color: #486a63;
+.auth-back-link {
+  color: var(--color-muted);
   font-size: 13px;
   text-decoration: none;
 }
 
-.eyebrow {
+.auth-back-link:hover {
+  color: var(--color-primary);
+}
+
+.auth-content .eyebrow {
   margin-top: 30px;
-  color: #00865a;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
 }
 
-.subtitle {
-  color: #66817a;
-  font-size: 14px;
+.auth-subtitle {
   margin-bottom: 28px;
+  color: var(--color-muted);
+  font-size: 14px;
 }
 
-.login-footer {
-  text-align: center;
-  color: #718a83;
-  font-size: 13px;
+.auth-footer {
   margin-top: 25px;
+  text-align: center;
+  color: var(--color-muted-light);
+  font-size: 13px;
 }
 
-/* Right panel: green promo block, content centred */
+/* ---------- right: green promo panel ---------- */
 
-.right-panel {
+.auth-promo {
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #087348, #034c37);
-  color: white;
   padding: 9%;
+  background: var(--gradient-primary);
+  color: var(--color-on-primary);
 }
 
-.decor {
+.auth-promo-decor {
   position: absolute;
   top: 8%;
   left: 12%;
   font-size: 180px;
-  color: #ffffff0d;
+  color: rgba(255, 255, 255, 0.05);
   transform: rotate(-15deg);
 }
 
-.right-content {
+.auth-promo-content {
   position: relative;
   z-index: 1;
-  width: 100%;
   max-width: 520px;
-  height: auto;
-  flex: none;
-  box-sizing: border-box;
   padding: 32px;
-  margin: 0 auto;
   text-align: center;
 }
 
-.right-content h2 {
-  color: #ffffff;
-  font-family: "Segoe UI", Arial, sans-serif;
+.auth-promo-content h2 {
+  margin: 0 0 26px;
+  color: var(--color-on-primary);
   font-size: clamp(32px, 3.2vw, 50px);
-  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -1.5px;
-  text-align: center;
-  margin: 0 0 26px;
 }
 
-.right-content p {
+.auth-promo-content p {
+  max-width: 440px;
+  margin: 0 auto;
   color: rgba(255, 255, 255, 0.85);
   font-size: 17px;
   line-height: 1.6;
-  text-align: center;
-  max-width: 440px;
-  margin: 0 auto;
 }
 
 @media (max-width: 800px) {
-  .page {
+  .auth-page {
     grid-template-columns: 1fr;
   }
 
-  .left-panel {
+  .auth-main {
     padding: 24px;
   }
 
-  .form-container {
+  .auth-content {
     margin-top: 40px;
+  }
+
+  .auth-promo {
+    display: none;
   }
 }

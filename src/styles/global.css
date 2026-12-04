@@ -1,26 +1,68 @@
-/* App-wide element styles. Loaded after base.css, so these win on conflicts. */
+/* Resets and app-wide element styles. */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #102924;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-text);
 }
 
 h1 {
-  font-size: 38px;
   margin: 12px 0;
+  font-size: 38px;
   letter-spacing: -1.5px;
 }
 
-a {
-  color: #007e50;
+p {
+  margin: 0;
 }
 
-@media (max-width: 440px) {
+a {
+  color: var(--color-primary-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Small uppercase label above a page title. */
+.eyebrow {
+  display: block;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
   h1 {
     font-size: 30px;
   }

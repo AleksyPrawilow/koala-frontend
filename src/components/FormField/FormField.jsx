@@ -11,7 +11,7 @@ function FormField({ id, label, error, errorRole, children }) {
       {children}
 
       {error && (
-        <span className="error" role={errorRole}>
+        <span className="field-error" role={errorRole}>
           {error}
         </span>
       )}
