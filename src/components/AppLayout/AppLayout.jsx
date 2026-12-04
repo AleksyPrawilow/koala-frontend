@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./AppLayout.css";
 
 /** Header + page content + footer for the screens used after logging in (organiser panel, ...). */
@@ -6,7 +7,7 @@ function AppLayout({ sectionLabel, children }) {
     <div className="app-shell">
       <header className="app-header">
         <div className="app-header-inner">
-          <a href="/" className="app-logo" aria-label="KOALA - strona główna">
+          <Link to="/" className="app-logo" aria-label="KOALA - strona główna">
             <span className="app-logo-mark" aria-hidden="true">
               <i className="app-logo-ear left" />
               <i className="app-logo-ear right" />
@@ -20,7 +21,7 @@ function AppLayout({ sectionLabel, children }) {
               <strong>KOALA</strong>
               <small>Konkurs matematyczno-informatyczny</small>
             </span>
-          </a>
+          </Link>
 
           {sectionLabel && (
             <>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import AppLayout from "../../components/AppLayout/AppLayout";
 import Icon from "../../components/Icon/Icon";
 import CreateEventForm from "./CreateEventForm";
@@ -8,9 +9,9 @@ function CreateEventPage() {
   return (
     <AppLayout sectionLabel="Panel organizatora">
       <div className="create-event-page">
-        <a href="/" className="text-back">
+        <Link to="/" className="text-back">
           <Icon name="back" /> Wróć
-        </a>
+        </Link>
 
         <div className="page-heading">
           <div>
