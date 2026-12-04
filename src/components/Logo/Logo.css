@@ -1,22 +1,73 @@
 .logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
-  color: #00784b;
+  gap: 12px;
+  color: var(--color-primary-text);
 }
 
-.logo-symbol {
-  font-size: 38px;
-}
-
-.logo strong {
+.logo-copy strong {
   display: block;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 3px;
 }
 
-.logo small {
+.logo-copy small {
   display: block;
   font-size: 9px;
-  letter-spacing: .3px;
+  letter-spacing: 0.3px;
+}
+
+/* ---------- koala mark ---------- */
+
+.logo-mark {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 34px;
+}
+
+.logo-ear {
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-koala-ear);
+  border: 3px solid var(--color-koala-fur);
+}
+
+.logo-ear.left { left: 0; }
+.logo-ear.right { right: 0; }
+
+.logo-face {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 30px;
+  height: 28px;
+  border-radius: 50% 50% 46% 46%;
+  background: var(--color-koala-fur-dark);
+}
+
+.logo-eye {
+  position: absolute;
+  top: 10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.logo-eye.left { left: 8px; }
+.logo-eye.right { right: 8px; }
+
+.logo-nose {
+  position: absolute;
+  left: 50%;
+  top: 13px;
+  width: 9px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 45%;
+  background: var(--color-koala-nose);
 }

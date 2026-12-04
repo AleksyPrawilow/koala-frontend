@@ -1,0 +1,54 @@
+/*
+ * Design tokens: every colour, radius and shadow used in the app.
+ * Use these variables instead of hard-coded values, so the whole look can be changed here.
+ */
+
+:root {
+  /* brand green */
+  --color-primary: #008250;
+  --color-primary-hover: #006b43;
+  --color-primary-text: #00784b;
+  --color-primary-soft: #e5f7ed;
+  --color-primary-border: #7aca9e;
+  --gradient-primary: linear-gradient(145deg, #00945b 0%, #006b43 55%, #034c37 100%);
+
+  /* text */
+  --color-text: #102924;
+  --color-muted: #607a73;
+  --color-muted-light: #718a83;
+
+  /* surfaces & borders */
+  --color-surface: #ffffff;
+  --color-on-primary: #ffffff; /* text and icons on green backgrounds */
+  --color-surface-muted: #fafcfb;
+  --color-background: #f3f7f5;
+  --color-border: #cfddd8;
+  --color-border-light: #e3ece9;
+
+  /* states */
+  --color-error: #c62828;
+  --color-error-soft: #fdecec;
+  --color-error-border: #f2b8b8;
+  --color-warning: #e0a100;
+  --color-warning-text: #8a5a00;
+  --color-warning-soft: #fff7e6;
+  --color-warning-border: #f1d9a6;
+
+  /* koala illustration */
+  --color-koala-fur: #cfe5db;
+  --color-koala-fur-dark: #a9c9bc;
+  --color-koala-ear: #8fb9a8;
+  --color-koala-nose: #2c4a42;
+
+  /* shape */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  --focus-ring: 0 0 0 3px rgba(0, 130, 80, 0.12);
+  --focus-ring-error: 0 0 0 3px rgba(198, 40, 40, 0.12);
+  --shadow-card: 0 6px 18px rgba(0, 107, 67, 0.08);
+
+  --font-sans: Arial, Helvetica, sans-serif;
+}

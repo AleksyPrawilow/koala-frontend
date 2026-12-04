@@ -18,13 +18,13 @@ function LoginPage() {
 
             <h1>Logowanie</h1>
 
-            <p className="subtitle">
+            <p className="auth-subtitle">
                 Podaj adres e-mail i hasło, aby zalogować się do systemu KOALA.
             </p>
 
             <LoginForm />
 
-            <p className="login-footer">
+            <p className="auth-footer">
                 Nie masz jeszcze konta? <Link to="/register">Zarejestruj się</Link>
             </p>
         </AuthLayout>

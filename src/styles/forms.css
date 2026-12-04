@@ -1,45 +1,118 @@
-/* Shared form styles: fields, rows, checkboxes, buttons and messages. */
+/* Shared form styles: fields, rows, hints, checkboxes, buttons and alerts. */
 
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
+/* ---------- fields ---------- */
 
 .field {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .field label {
   display: block;
+  margin-bottom: 8px;
   font-size: 12px;
   font-weight: bold;
-  margin-bottom: 9px;
 }
 
-.field input {
+/* required marker and "opcjonalnie" next to the label text */
+.field label em {
+  font-style: normal;
+  color: var(--color-error);
+}
+
+.field label .optional {
+  margin-left: 2px;
+  font-weight: normal;
+  color: var(--color-muted-light);
+}
+
+.field input,
+.field select,
+.field textarea {
   width: 100%;
-  height: 49px;
-  border: 1px solid #cfddd8;
-  border-radius: 8px;
-  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
   font-size: 14px;
-  outline-color: #008455;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
+.field input,
 .field select {
-  width: 100%;
-  height: 49px;
+  height: 46px;
   padding: 0 14px;
-  border: 1px solid #cfddd8;
-  border-radius: 8px;
-  background: white;
 }
 
-.hint {
-  margin: -8px 0 18px;
-  color: #718a83;
+.field textarea {
+  min-height: 96px;
+  padding: 12px 14px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.field .invalid,
+.field .invalid:focus {
+  border-color: var(--color-error);
+}
+
+.field .invalid:focus {
+  box-shadow: var(--focus-ring-error);
+}
+
+.field-error {
+  display: block;
+  margin-top: 6px;
+  color: var(--color-error);
+  font-size: 12px;
+}
+
+/* grey help text under a field, with an optional counter on the right */
+.field-hint {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
   font-size: 11px;
+  color: var(--color-muted-light);
+}
+
+/* help text that stands on its own between fields */
+.form-hint {
+  margin: -6px 0 18px;
+  font-size: 11px;
+  color: var(--color-muted-light);
+}
+
+/* input with an icon on the left */
+.input-with-icon {
+  position: relative;
+}
+
+.input-with-icon svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted-light);
+  pointer-events: none;
+}
+
+.field .input-with-icon input {
+  padding-left: 42px;
+}
+
+/* two fields side by side */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
 .checkbox-label {
@@ -47,50 +120,86 @@
   align-items: center;
   gap: 9px;
   font-size: 12px;
-  color: #607a73;
+  color: var(--color-muted);
 }
 
 .checkbox-label input {
-  accent-color: #007f50;
+  accent-color: var(--color-primary);
 }
 
-.submit-button {
-  width: 100%;
-  margin-top: 20px;
-  padding: 16px;
-  background: #008250;
-  border: none;
-  border-radius: 8px;
-  color: white;
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.submit-button:hover {
-  background: #006b43;
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
-.error {
-  display: block;
-  margin-top: 6px;
-  color: #c62828;
-  font-size: 12px;
+.btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
-.success {
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn-ghost {
+  background: none;
+  color: var(--color-muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-border-light);
+  color: var(--color-text);
+}
+
+.btn-block {
+  width: 100%;
+  height: 50px;
+  margin-top: 20px;
+}
+
+/* ---------- alerts ---------- */
+
+.alert {
   margin-top: 18px;
-  padding: 14px;
-  background: #e5f7ed;
-  border: 1px solid #7aca9e;
-  border-radius: 8px;
-  color: #006b43;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: bold;
-  text-align: center;
 }
 
-@media (max-width: 440px) {
+.alert-error {
+  background: var(--color-error-soft);
+  border-color: var(--color-error-border);
+  color: var(--color-error);
+}
+
+.alert-success {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-hover);
+}
+
+@media (max-width: 640px) {
   .form-row {
     grid-template-columns: 1fr;
     gap: 0;

@@ -95,20 +95,20 @@ function LoginForm() {
 
             <button
                 type="submit"
-                className="submit-button"
+                className="btn btn-primary btn-block"
                 disabled={loading}
             >
                 {loading ? "Trwa logowanie..." : "Zaloguj się →"}
             </button>
 
             {serverError && (
-                <p className="error" role="alert">
+                <p className="alert alert-error" role="alert">
                     {serverError}
                 </p>
             )}
 
             {success && (
-                <p className="success" role="status">
+                <p className="alert alert-success" role="status">
                     Logowanie zakończone pomyślnie!
                 </p>
             )}
