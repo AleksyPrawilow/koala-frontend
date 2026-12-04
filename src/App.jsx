@@ -1,7 +1,7 @@
-import RegisterPage from "./pages/RegisterPage/RegisterPage";
+import CreateEventPage from "./pages/CreateEventPage/CreateEventPage";
 
 function App() {
-  return <RegisterPage />;
+  return <CreateEventPage />;
 }
 
 export default App;

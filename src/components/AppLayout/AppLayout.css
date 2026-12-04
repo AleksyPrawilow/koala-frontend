@@ -1,0 +1,145 @@
+/* base.css still limits #root to a centred column, so the shell fills it and resets the alignment. */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f3f7f5;
+  color: #102924;
+  text-align: left;
+  font-size: 14px;
+}
+
+/* ---------- header ---------- */
+
+.app-header {
+  background: #fff;
+  border-bottom: 1px solid #e3ece9;
+}
+
+.app-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #00784b;
+  text-decoration: none;
+}
+
+.app-logo-copy strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.app-logo-copy small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.3px;
+}
+
+.app-logo-mark {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 34px;
+}
+
+.app-logo-ear {
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8fb9a8;
+  border: 3px solid #cfe5db;
+}
+
+.app-logo-ear.left { left: 0; }
+.app-logo-ear.right { right: 0; }
+
+.app-logo-face {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 30px;
+  height: 28px;
+  border-radius: 50% 50% 46% 46%;
+  background: #a9c9bc;
+}
+
+.app-logo-eye {
+  position: absolute;
+  top: 10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #102924;
+}
+
+.app-logo-eye.left { left: 8px; }
+.app-logo-eye.right { right: 8px; }
+
+.app-logo-nose {
+  position: absolute;
+  left: 50%;
+  top: 13px;
+  width: 9px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 45%;
+  background: #2c4a42;
+}
+
+.app-header-divider {
+  width: 1px;
+  height: 28px;
+  background: #cfddd8;
+}
+
+.app-section-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #607a73;
+}
+
+/* ---------- content & footer ---------- */
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 24px 48px;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  border-top: 1px solid #e3ece9;
+  font-size: 12px;
+  color: #718a83;
+}
+
+@media (max-width: 640px) {
+  .app-header-divider,
+  .app-section-label {
+    display: none;
+  }
+
+  .app-footer {
+    flex-direction: column;
+  }
+}
