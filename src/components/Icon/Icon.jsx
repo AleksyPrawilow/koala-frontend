@@ -50,6 +50,20 @@ const PATHS = {
       <path d="M3.5 19v-2c0-2.8 2.2-5 5-5h1c2.8 0 5 2.2 5 5v2M18 8v6M15 11h6" />
     </>
   ),
+  shield: (
+    <>
+      <path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3Z" />
+      <path d="m9.5 12 1.8 1.8 3.7-3.8" />
+    </>
+  ),
+  plus: <path d="M12 5v14M5 12h14" />,
+  trash: (
+    <>
+      <path d="M4 7h16M10 11v6M14 11v6" />
+      <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+    </>
+  ),
+  check: <path d="m5 12 4.5 4.5L19 7" />,
 };
 
 function Icon({ name, size = 18 }) {

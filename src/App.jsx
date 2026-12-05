@@ -4,6 +4,7 @@ import RegisterPage from "./pages/RegisterPage/RegisterPage";
 import LoginPage from "./pages/LoginPage/LoginPage";
 import CreateEventPage from "./pages/CreateEventPage/CreateEventPage";
 import CreateContentPage from "./pages/CreateContentPage/CreateContentPage";
+import CreateTeamPage from "./pages/CreateTeamPage/CreateTeamPage";
 
 function App() {
     return (
@@ -13,6 +14,7 @@ function App() {
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/events/new" element={<CreateEventPage />} />
                 <Route path="/content/new" element={<CreateContentPage />} />
+                <Route path="/teams/new" element={<CreateTeamPage />} />
                 <Route path="/" element={<Navigate to="/login" replace />} />
             </Routes>
         </BrowserRouter>
