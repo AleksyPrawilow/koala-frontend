@@ -2,6 +2,7 @@
 import { useState } from "react";
 import TextField from "../../components/FormField/TextField";
 import { getCsrfToken, loginUser } from "../../api/auth";
+import { saveSessionUser } from "../../utils/sessionUser";
 
 function LoginForm() {
     const [email, setEmail] = useState("");
@@ -47,6 +48,7 @@ function LoginForm() {
             );
 
             if (result.ok) {
+                saveSessionUser(result.data);
                 setSuccess(true);
                 setPassword("");
             } else if (result.status === 401) {
