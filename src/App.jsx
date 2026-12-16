@@ -6,9 +6,9 @@ import HomePage from "./pages/HomePage/HomePage";
 import CreateEventPage from "./pages/CreateEventPage/CreateEventPage";
 import CreateContentPage from "./pages/CreateContentPage/CreateContentPage";
 import CreateTeamPage from "./pages/CreateTeamPage/CreateTeamPage";
+import OrganiserPanelPage from "./pages/OrganiserPanelPage/OrganiserPanelPage";
 import {
-    EventPlaceholderPage,
-    OrganiserPlaceholderPage,
+    EventPlaceholderPage
 } from "./pages/PlaceholderPage/PlaceholderPage";
 
 function App() {
@@ -19,10 +19,10 @@ function App() {
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/events/new" element={<CreateEventPage />} />
                 <Route path="/events/:id" element={<EventPlaceholderPage />} />
-                <Route path="/organiser" element={<OrganiserPlaceholderPage />} />
                 <Route path="/content/new" element={<CreateContentPage />} />
                 <Route path="/teams/new" element={<CreateTeamPage />} />
                 <Route path="/" element={<HomePage />} />
+                <Route path="/organiser" element={<OrganiserPanelPage />} />
             </Routes>
         </BrowserRouter>
     );
