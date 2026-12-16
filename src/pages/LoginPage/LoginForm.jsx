@@ -1,10 +1,12 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import TextField from "../../components/FormField/TextField";
 import { getCsrfToken, loginUser } from "../../api/auth";
 import { saveSessionUser } from "../../utils/sessionUser";
 
 function LoginForm() {
+    const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [errors, setErrors] = useState({});
@@ -51,6 +53,7 @@ function LoginForm() {
                 saveSessionUser(result.data);
                 setSuccess(true);
                 setPassword("");
+                navigate("/", { replace: true });
             } else if (result.status === 401) {
                 setServerError("Nieprawidłowy e-mail lub hasło.");
             } else if (result.status === 403) {

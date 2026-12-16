@@ -64,6 +64,28 @@ const PATHS = {
     </>
   ),
   check: <path d="m5 12 4.5 4.5L19 7" />,
+  chevronDown: <path d="m6 9 6 6 6-6" />,
+  grid: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </>
+  ),
+  logout: (
+    <>
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <path d="M16 17l5-5-5-5" />
+      <path d="M21 12H9" />
+    </>
+  ),
+  megaphone: (
+    <>
+      <path d="M3 11v2a1 1 0 0 0 1 1h3l9 4V6l-9 4H4a1 1 0 0 0-1 1Z" />
+      <path d="M19 8.5a4 4 0 0 1 0 7M7 14l1.2 4.2a1 1 0 0 0 1 .8h1.1" />
+    </>
+  ),
 };
 
 function Icon({ name, size = 18 }) {

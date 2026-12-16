@@ -1,4 +1,17 @@
 /**
+ * Lists all published events ordered by start date ascending.
+ * Resolves to { ok: true, data } with an array of events, or { ok: false, status, data }.
+ */
+export async function getEvents() {
+  const response = await fetch("/api/events", {
+    credentials: "include",
+  });
+
+  const data = await response.json().catch(() => ({}));
+  return response.ok ? { ok: true, data } : { ok: false, status: response.status, data };
+}
+
+/**
  * Creates a new event (contest edition). Only organisers and administrators may do this.
  * Resolves to { ok: true, data } with the created event, or { ok: false, status, data } with the
  * parsed error body. Throws only when the server cannot be reached.

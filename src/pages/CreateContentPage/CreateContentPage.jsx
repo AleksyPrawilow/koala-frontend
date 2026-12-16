@@ -343,7 +343,7 @@ export default function CreateContentPage() {
             </header>
 
             <main className="cc-container">
-                <Link className="cc-back" to="/">
+                <Link className="cc-back" to="/organiser">
                     ← Wróć do panelu
                 </Link>
 
