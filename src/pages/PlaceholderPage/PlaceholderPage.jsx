@@ -47,7 +47,7 @@ export function EventPlaceholderPage() {
 
           {user.role === ROLES.USER && (
             <Link
-              to={`/teams/new?eventId=${id}`}
+              to={`/events/${encodeURIComponent(id)}/teams/new`}
               className="btn btn-primary"
               style={{ textDecoration: "none" }}
             >

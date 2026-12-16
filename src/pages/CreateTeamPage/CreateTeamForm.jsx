@@ -12,7 +12,7 @@ const MEMBER_PLACEHOLDERS = [
   { firstName: "np. Kacper", lastName: "np. Wiśniewski" },
 ];
 
-function CreateTeamForm() {
+function CreateTeamForm({ eventId }) {
   const {
     form,
     errors,
@@ -30,7 +30,7 @@ function CreateTeamForm() {
     removeFourthMember,
     resetForm,
     handleSubmit,
-  } = useCreateTeamForm();
+  } = useCreateTeamForm(eventId);
 
   const captainFullName = captain
     ? `${captain.firstName ?? ""} ${captain.lastName ?? ""}`.trim() || "Zalogowany uczeń"

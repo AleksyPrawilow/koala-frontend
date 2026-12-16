@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import AppLayout from "../../components/AppLayout/AppLayout";
 import Icon from "../../components/Icon/Icon";
 import CreateTeamForm from "./CreateTeamForm";
@@ -6,6 +6,10 @@ import TeamSidebar from "./TeamSidebar";
 import "./CreateTeamPage.css";
 
 function CreateTeamPage() {
+  const { id: routeEventId } = useParams();
+  const [searchParams] = useSearchParams();
+  const eventId = routeEventId || searchParams.get("eventId");
+
   return (
     <AppLayout sectionLabel="Panel ucznia">
       <div className="create-team-page">
@@ -29,10 +33,23 @@ function CreateTeamPage() {
           </div>
         </div>
 
-        <div className="layout-grid">
-          <CreateTeamForm />
-          <TeamSidebar />
-        </div>
+        {eventId ? (
+          <div className="layout-grid">
+            <CreateTeamForm eventId={eventId} />
+            <TeamSidebar />
+          </div>
+        ) : (
+          <section className="create-team-missing-event">
+            <h2>Wybierz konkurs</h2>
+            <p>
+              Aby zgłosić drużynę, otwórz stronę wybranego konkursu i rozpocznij rejestrację
+              stamtąd. Drużyna musi być przypisana do konkretnego konkursu.
+            </p>
+            <Link to="/" className="btn btn-primary">
+              Przejdź do konkursów
+            </Link>
+          </section>
+        )}
       </div>
     </AppLayout>
   );

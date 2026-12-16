@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
 import { getCsrfToken } from "../../api/auth";
 import { createTeam } from "../../api/teams";
-import { DEFAULT_EVENT_ID, PLACEHOLDER_SCHOOLS } from "../../constants/schools";
+import { PLACEHOLDER_SCHOOLS } from "../../constants/schools";
 import { loadSessionUser } from "../../utils/sessionUser";
 import { parseTeamErrors } from "./teamErrors";
 import { MAX_ADDITIONAL_MEMBERS, validateCreateTeamForm } from "./validation";
@@ -20,10 +19,7 @@ function createInitialForm() {
   };
 }
 
-export function useCreateTeamForm() {
-  const [searchParams] = useSearchParams();
-  const eventId = searchParams.get("eventId") || DEFAULT_EVENT_ID;
-
+export function useCreateTeamForm(eventId) {
   const [form, setForm] = useState(createInitialForm);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
