@@ -9,8 +9,8 @@ function CreateEventPage() {
   return (
     <AppLayout sectionLabel="Panel organizatora">
       <div className="create-event-page">
-        <Link to="/" className="text-back">
-          <Icon name="back" /> Wróć
+        <Link to="/organiser" className="text-back">
+          <Icon name="back" /> Wróć do panelu
         </Link>
 
         <div className="page-heading">

@@ -1,0 +1,183 @@
+/* Main panel */
+
+.organiser-panel {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* Page heading */
+
+.organiser-panel-heading {
+    margin-bottom: 32px;
+}
+
+.organiser-panel-heading h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.organiser-panel-heading p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-muted);
+}
+
+/* Two-column layout */
+
+.organiser-panel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Panel cards */
+
+.organiser-panel-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s ease;
+}
+
+/* Section icons */
+
+.organiser-panel-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 24px;
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-lg);
+    font-size: 32px;
+}
+
+/* Card headings */
+
+.organiser-panel-card h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.organiser-panel-card > p {
+    margin: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-muted);
+}
+
+/* Action buttons */
+
+.organiser-panel-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 20px;
+    margin-top: auto;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.organiser-panel-button:hover {
+    background: var(--color-primary-hover);
+    color: var(--color-on-primary);
+    text-decoration: none;
+}
+
+.organiser-panel-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    box-shadow: var(--focus-ring);
+}
+
+/* Contest and news lists */
+
+.organiser-panel-list {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.organiser-panel-list h3 {
+    margin: 0 0 16px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.organiser-panel-list p {
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--color-surface-muted);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .organiser-panel {
+        padding: 24px 16px;
+    }
+
+    .organiser-panel-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .organiser-panel-heading h1 {
+        font-size: 28px;
+    }
+
+    .organiser-panel-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .organiser-panel-heading h1 {
+        font-size: 24px;
+    }
+
+    .organiser-panel-card {
+        padding: 20px;
+    }
+
+    .organiser-panel-card h2 {
+        font-size: 21px;
+    }
+
+    .organiser-panel-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 26px;
+    }
+}
