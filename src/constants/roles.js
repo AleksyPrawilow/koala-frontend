@@ -6,6 +6,7 @@ export const ROLES = {
 };
 
 const ROLE_LABELS = {
+  [ROLES.ADMIN]: "Administrator",
   [ROLES.USER]: "Użytkownik",
   [ROLES.ORGANISER]: "Organizator",
   [ROLES.GUARDIAN]: "Opiekun",

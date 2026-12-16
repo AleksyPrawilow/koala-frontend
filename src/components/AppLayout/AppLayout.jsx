@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "../Logo/Logo";
+import AccountMenu from "./AccountMenu";
 import "./AppLayout.css";
 
 /** Header + page content + footer for the screens used after logging in (organiser panel, ...). */
@@ -18,6 +19,8 @@ function AppLayout({ sectionLabel, children }) {
               <span className="app-section-label">{sectionLabel}</span>
             </>
           )}
+
+          <AccountMenu />
         </div>
       </header>
 
