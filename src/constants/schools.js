@@ -34,6 +34,3 @@ export const PLACEHOLDER_SCHOOLS = [
     categoryLabel: "Szkoła podstawowa",
   },
 ];
-
-/** Default event UUID used when no ?eventId= query parameter is supplied (until GET /api/events exists). */
-export const DEFAULT_EVENT_ID = "11111111-1111-1111-1111-111111111111";

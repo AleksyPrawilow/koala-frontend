@@ -78,6 +78,26 @@
   align-items: start;
 }
 
+.create-team-page .create-team-missing-event {
+  padding: 28px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.create-team-page .create-team-missing-event h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.create-team-page .create-team-missing-event p {
+  max-width: 650px;
+  margin-bottom: 20px;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
 /* ---------- form card & sections ---------- */
 
 .create-team-page .form-card {

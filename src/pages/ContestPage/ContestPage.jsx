@@ -1,380 +1,358 @@
-
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { getEvent } from "../../api/events";
+import { getMyTeams } from "../../api/teams";
+import AppLayout from "../../components/AppLayout/AppLayout";
+import { ROLES } from "../../constants/roles";
+import { clearSessionUser, loadSessionUser } from "../../utils/sessionUser";
+import { formatDate, getCategoryLabel } from "../HomePage/homeUtils";
 import "./ContestPage.css";
 
-// KOALA-70 — strona konkursu.
-// Na razie korzystamy z danych demonstracyjnych.
-// Integrację z backendem dodamy w kolejnym etapie.
-
-const contest = {
-    name: "KOALA 2027 — Algorytmy i Logika",
-    description:
-        "Drużynowy konkurs matematyczno-informatyczny dla uczniów szkół ponadpodstawowych.",
-    category: "Szkoły ponadpodstawowe",
-    maxTeams: 120,
-    startDate: "1 marca 2027",
-    endDate: "15 czerwca 2027",
-    registrationDeadline: "20 lutego 2027, godz. 23:59",
-    status: "Rejestracja otwarta",
+const EVENT_STATUS_LABELS = {
+  DRAFT: "Szkic",
+  PUBLISHED: "Opublikowany",
+  ACTIVE: "Aktywny",
+  COMPLETED: "Zakończony",
+  CANCELLED: "Odwołany",
 };
 
-const news = [
-    {
-        id: 1,
-        title: "Rozpoczęła się rejestracja do konkursu",
-        date: "15 stycznia 2027",
-        content:
-            "Zapraszamy szkoły do zgłaszania drużyn do konkursu KOALA 2027. Rejestracja trwa do 20 lutego. Zgłoszenie można rozpocząć przyciskiem znajdującym się na górze strony.",
-    },
-    {
-        id: 2,
-        title: "Opublikowano harmonogram konkursu",
-        date: "12 stycznia 2027",
-        content:
-            "Udostępniliśmy najważniejsze daty dotyczące konkursu. Pierwszy etap rozpocznie się 1 marca, a zakończenie konkursu planowane jest na 15 czerwca 2027 roku.",
-    },
-    {
-        id: 3,
-        title: "Informacje organizacyjne dla drużyn",
-        date: "8 stycznia 2027",
-        content:
-            "Każda drużyna powinna reprezentować jedną szkołę. Szczegółowe informacje organizacyjne będą publikowane na stronie konkursu.",
-    },
-];
+const TEAM_STATUS_LABELS = {
+  PENDING: "Oczekuje na zatwierdzenie",
+  APPROVED: "Zatwierdzona",
+  REJECTED: "Odrzucona",
+};
+
+function getTeamMemberName(member) {
+  if (typeof member === "string") return member;
+  if (!member || typeof member !== "object") return "";
+
+  const fullName = [member.firstName, member.lastName]
+    .filter((name) => typeof name === "string" && name.trim())
+    .join(" ");
+
+  return fullName || (typeof member.name === "string" ? member.name : "");
+}
+
+function getTeamStatusLabel(status) {
+  if (typeof status !== "string") return "Nie podano";
+  return TEAM_STATUS_LABELS[status] ?? status;
+}
+
+function getTeamStatusClass(status) {
+  if (status === "APPROVED") return "is-approved";
+  if (status === "PENDING") return "is-pending";
+  if (status === "REJECTED") return "is-rejected";
+  return "is-unknown";
+}
+
+function getInitials(name) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("") || "?";
+}
 
 function ContestPage() {
-    const [screen, setScreen] = useState("contest");
-    const [role, setRole] = useState("USER");
-    const [accountOpen, setAccountOpen] = useState(false);
-    const [expandedNews, setExpandedNews] = useState(null);
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [user] = useState(loadSessionUser);
+  const [event, setEvent] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [teamState, setTeamState] = useState({
+    eventId: null,
+    team: null,
+    loading: true,
+    error: "",
+  });
+  const visibleTeamState =
+    teamState.eventId === id ? teamState : { team: null, loading: true, error: "" };
 
-    const isOrganiser = role === "ORGANISER" || role === "ADMIN";
+  useEffect(() => {
+    if (!user) return undefined;
 
-    function changeScreen(nextScreen) {
-        setScreen(nextScreen);
-        setAccountOpen(false);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    let cancelled = false;
+
+    async function loadEvent() {
+      try {
+        const result = await getEvent(id);
+        if (cancelled) return;
+
+        if (result.status === 401) {
+          clearSessionUser();
+          navigate("/login", { replace: true });
+          return;
+        }
+
+        if (!result.ok) {
+          setError(
+            result.status === 404
+              ? "Nie znaleziono tego konkursu."
+              : "Nie udało się pobrać informacji o konkursie."
+          );
+        } else if (!result.data || typeof result.data !== "object") {
+          setError("Serwer zwrócił nieprawidłowe informacje o konkursie.");
+        } else {
+          setEvent(result.data);
+        }
+        setLoading(false);
+      } catch {
+        if (!cancelled) {
+          setError("Nie udało się połączyć z serwerem podczas pobierania konkursu.");
+          setLoading(false);
+        }
+      }
     }
 
-    return (
-        <div className="kc-page">
-            <header className="kc-header">
-                <div className="kc-header-inner">
-                    <div className="kc-logo" onClick={() => changeScreen("contests")}>
-                        <span className="kc-logo-icon">🐨</span>
-                        <div>
-                            <strong>KOALA</strong>
-                            <small>Konkurs Matematyczno-Informatyczny</small>
-                        </div>
-                    </div>
+    loadEvent();
+    return () => {
+      cancelled = true;
+    };
+  }, [id, navigate, user]);
 
-                    <nav className="kc-navigation">
-                        <button
-                            className={screen === "contest" ? "kc-nav-active" : ""}
-                            onClick={() => changeScreen("contests")}
-                        >
-                            Konkursy
-                        </button>
+  useEffect(() => {
+    if (user?.role !== ROLES.USER) return undefined;
 
-                        <a href="#aktualnosci" onClick={() => setScreen("contest")}>
-                            Aktualności
-                        </a>
+    let cancelled = false;
 
-                        <a href="#o-konkursie" onClick={() => setScreen("contest")}>
-                            O konkursie
-                        </a>
-                    </nav>
+    async function loadTeam() {
+      try {
+        const result = await getMyTeams();
+        if (cancelled) return;
 
-                    <div className="kc-account-wrapper">
-                        <button
-                            className="kc-account-button"
-                            onClick={() => setAccountOpen(!accountOpen)}
-                            aria-expanded={accountOpen}
-                        >
-              <span className="kc-avatar">
-                {role === "ADMIN"
-                    ? "AD"
-                    : role === "ORGANISER"
-                        ? "OR"
-                        : "UK"}
+        if (result.status === 401) {
+          clearSessionUser();
+          navigate("/login", { replace: true });
+          return;
+        }
+
+        if (!result.ok) {
+          setTeamState({
+            eventId: id,
+            team: null,
+            loading: false,
+            error: "Nie udało się pobrać informacji o Twojej drużynie.",
+          });
+        } else if (
+          !Array.isArray(result.data) ||
+          !result.data.every((item) => item && typeof item.eventId === "string")
+        ) {
+          setTeamState({
+            eventId: id,
+            team: null,
+            loading: false,
+            error: "Serwer zwrócił nieprawidłowe informacje o drużynach.",
+          });
+        } else {
+          const eventTeam = result.data.find((item) => item.eventId === id);
+          if (eventTeam && typeof eventTeam.name !== "string") {
+            setTeamState({
+              eventId: id,
+              team: null,
+              loading: false,
+              error: "Serwer zwrócił nieprawidłowe informacje o drużynie.",
+            });
+          } else {
+            setTeamState({
+              eventId: id,
+              team: eventTeam ?? null,
+              loading: false,
+              error: "",
+            });
+          }
+        }
+      } catch {
+        if (!cancelled) {
+          setTeamState({
+            eventId: id,
+            team: null,
+            loading: false,
+            error: "Nie udało się połączyć z serwerem podczas pobierania drużyny.",
+          });
+        }
+      }
+    }
+
+    loadTeam();
+    return () => {
+      cancelled = true;
+    };
+  }, [id, navigate, user]);
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return (
+    <AppLayout sectionLabel="Strona konkursu">
+      <div className="contest-page">
+        <Link to="/" className="contest-back-link">
+          ← Wróć do konkursów
+        </Link>
+
+        {loading && (
+          <div className="contest-state-card" role="status">
+            Ładowanie informacji o konkursie...
+          </div>
+        )}
+
+        {!loading && error && (
+          <div className="contest-state-card contest-state-error" role="alert">
+            <h1>Nie można wyświetlić konkursu</h1>
+            <p>{error}</p>
+          </div>
+        )}
+
+        {!loading && !error && event && (
+          <>
+            <section className="contest-hero">
+              <span className="eyebrow">{getCategoryLabel(event.participantCategory)}</span>
+              <h1>{event.name}</h1>
+              {event.description && <p>{event.description}</p>}
+              <span className="contest-status">
+                {EVENT_STATUS_LABELS[event.status] ?? event.status}
               </span>
-                            Moje konto
-                            <span>⌄</span>
-                        </button>
+              {user.role === ROLES.USER &&
+                !visibleTeamState.loading &&
+                !visibleTeamState.error &&
+                !visibleTeamState.team && (
+                <Link
+                  to={`/events/${encodeURIComponent(event.id)}/teams/new`}
+                  className="btn btn-secondary contest-team-link"
+                >
+                  Zgłoś drużynę
+                </Link>
+              )}
+              {user.role === ROLES.USER && (
+                <Link
+                  to={`/events/${encodeURIComponent(event.id)}/tasks`}
+                  className="btn btn-primary contest-tasks-link"
+                >
+                  Zacznij wykonywać zadania
+                </Link>
+              )}
+            </section>
 
-                        {accountOpen && (
-                            <div className="kc-account-menu">
-                                <p>Rola demonstracyjna</p>
-
-                                <button onClick={() => { setRole("USER"); setAccountOpen(false); }}>
-                                    Uczestnik
-                                </button>
-
-                                <button onClick={() => { setRole("ORGANISER"); setAccountOpen(false); }}>
-                                    Organizator
-                                </button>
-
-                                <button onClick={() => { setRole("ADMIN"); setAccountOpen(false); }}>
-                                    Administrator
-                                </button>
-
-                                {isOrganiser && (
-                                    <>
-                                        <hr />
-                                        <button onClick={() => changeScreen("management")}>
-                                            Zarządzaj konkursem
-                                        </button>
-                                    </>
-                                )}
-                            </div>
-                        )}
-                    </div>
-                </div>
-            </header>
-
-            <main className="kc-container">
-
-                {screen === "contest" && (
-                    <>
-                        <button
-                            className="kc-back"
-                            onClick={() => changeScreen("contests")}
-                        >
-                            ← Wróć do konkursów
-                        </button>
-
-                        <section className="kc-hero">
-                            <div className="kc-hero-content">
-                                <div className="kc-hero-labels">
-                                    <span className="kc-edition">🏆 EDYCJA 2027</span>
-                                    <span className="kc-status">
-                    ● {contest.status}
-                  </span>
-                                </div>
-
-                                <h1>{contest.name}</h1>
-                                <p>{contest.description}</p>
-
-                                <div className="kc-hero-actions">
-                                    <Link
-                                        to="/teams/new"
-                                        className="kc-button kc-button-primary"
-                                    >
-                                        ♧ Zgłoś drużynę →
-                                    </Link>
-
-                                    <button
-                                        className="kc-button kc-button-outline"
-                                        onClick={() => changeScreen("tasks")}
-                                    >
-                                        〈/〉 Przejdź do zadań
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="kc-hero-art" aria-hidden="true">
-                                <div className="kc-art-grid"></div>
-                                <div className="kc-art-symbol">〈/〉</div>
-                            </div>
-                        </section>
-
-                        <div className="kc-content-grid">
-                            <div className="kc-main-column">
-
-                                <section className="kc-card" id="o-konkursie">
-                                    <div className="kc-section-heading">
-                                        <span className="kc-section-number">01</span>
-                                        <h2>O konkursie</h2>
-                                    </div>
-
-                                    <p>
-                                        KOALA to drużynowy konkurs dla uczniów szkół
-                                        ponadpodstawowych. Łączy matematykę z informatyką:
-                                        uczestnicy wspólnie rozwiązują zagadki logiczne,
-                                        projektują algorytmy i sprawdzają swoje pomysły
-                                        w praktyce.
-                                    </p>
-
-                                    <p>
-                                        Drużyny reprezentują swoje szkoły. Rywalizacja
-                                        obejmuje etap kwalifikacyjny i finał.
-                                    </p>
-                                </section>
-
-                                <section className="kc-card">
-                                    <div className="kc-section-heading">
-                                        <span className="kc-section-number">02</span>
-                                        <h2>Zasady uczestnictwa</h2>
-                                    </div>
-
-                                    <ul className="kc-rules">
-                                        <li>W konkursie startują drużyny reprezentujące swoje szkoły.</li>
-                                        <li>Uczestnicy muszą spełniać wymagania kategorii konkursowej.</li>
-                                        <li>Drużynę należy zarejestrować przez formularz zgłoszeniowy.</li>
-                                        <li>Konkurs składa się z etapu kwalifikacyjnego i finału.</li>
-                                    </ul>
-                                </section>
-
-                                <section className="kc-card" id="aktualnosci">
-                                    <div className="kc-section-heading">
-                                        <span className="kc-section-number">03</span>
-                                        <h2>Aktualności i komunikaty</h2>
-                                    </div>
-
-                                    <div className="kc-news-list">
-                                        {news.map((item) => (
-                                            <div className="kc-news-item" key={item.id}>
-                                                <button
-                                                    className="kc-news-button"
-                                                    onClick={() =>
-                                                        setExpandedNews(
-                                                            expandedNews === item.id ? null : item.id
-                                                        )
-                                                    }
-                                                    aria-expanded={expandedNews === item.id}
-                                                >
-                          <span>
-                            <strong>{item.title}</strong>
-                            <small>{item.date}</small>
-                          </span>
-
-                                                    <span className="kc-news-arrow">
-                            {expandedNews === item.id ? "⌃" : "⌄"}
-                          </span>
-                                                </button>
-
-                                                {expandedNews === item.id && (
-                                                    <p className="kc-news-content">
-                                                        {item.content}
-                                                    </p>
-                                                )}
-                                            </div>
-                                        ))}
-                                    </div>
-                                </section>
-                            </div>
-
-                            <aside className="kc-sidebar">
-                                <section className="kc-card">
-                                    <h3>▦ Najważniejsze terminy</h3>
-
-                                    <div className="kc-info-row">
-                                        <span>Rozpoczęcie konkursu</span>
-                                        <strong>{contest.startDate}</strong>
-                                    </div>
-
-                                    <div className="kc-info-row">
-                                        <span>Zakończenie konkursu</span>
-                                        <strong>{contest.endDate}</strong>
-                                    </div>
-
-                                    <div className="kc-info-row">
-                                        <span>Termin zgłaszania drużyn</span>
-                                        <strong className="kc-highlight">
-                                            {contest.registrationDeadline}
-                                        </strong>
-                                    </div>
-                                </section>
-
-                                <section className="kc-card">
-                                    <h3>ⓘ Informacje organizacyjne</h3>
-
-                                    <div className="kc-detail-row">
-                                        <span>Kategoria</span>
-                                        <strong>{contest.category}</strong>
-                                    </div>
-
-                                    <div className="kc-detail-row">
-                                        <span>Limit drużyn</span>
-                                        <strong>{contest.maxTeams}</strong>
-                                    </div>
-
-                                    <div className="kc-detail-row">
-                                        <span>Organizator</span>
-                                        <strong>KOALA</strong>
-                                    </div>
-
-                                    <div className="kc-detail-row">
-                                        <span>Status konkursu</span>
-                                        <strong className="kc-highlight">
-                                            {contest.status}
-                                        </strong>
-                                    </div>
-                                </section>
-
-                                <div className="kc-promo">
-                                    <div>
-                                        <h3>Dołącz do KOALI!</h3>
-                                        <p>Zbierz drużynę i podejmij wyzwanie.</p>
-                                    </div>
-                                    <span>🐨</span>
-                                </div>
-                            </aside>
+            {user.role === ROLES.USER && (
+              <section className="contest-details-card contest-team-card">
+                <h2>Twoja drużyna</h2>
+                {visibleTeamState.loading && <p role="status">Sprawdzanie drużyny...</p>}
+                {!visibleTeamState.loading && visibleTeamState.error && (
+                  <p className="contest-team-error" role="alert">
+                    {visibleTeamState.error}
+                  </p>
+                )}
+                {!visibleTeamState.loading &&
+                  !visibleTeamState.error &&
+                  visibleTeamState.team && (
+                    <div className="contest-team-info">
+                      <div className="contest-team-overview">
+                        <span className="contest-team-avatar" aria-hidden="true">
+                          {getInitials(visibleTeamState.team.name)}
+                        </span>
+                        <div className="contest-team-heading">
+                          <h3 className="contest-team-name">{visibleTeamState.team.name}</h3>
+                          {(typeof visibleTeamState.team.schoolName === "string" ||
+                            typeof visibleTeamState.team.school?.name === "string") && (
+                            <p>
+                              {typeof visibleTeamState.team.schoolName === "string" &&
+                              visibleTeamState.team.schoolName
+                                ? visibleTeamState.team.schoolName
+                                : visibleTeamState.team.school.name}
+                            </p>
+                          )}
                         </div>
-                    </>
-                )}
-
-                {screen === "contests" && (
-                    <section className="kc-placeholder">
-                        <span className="kc-placeholder-icon">🐨</span>
-                        <h1>Konkursy KOALA</h1>
-                        <p>Wybierz konkurs, aby zobaczyć jego szczegóły.</p>
-
-                        <button
-                            className="kc-contest-tile"
-                            onClick={() => changeScreen("contest")}
+                        <span
+                          className={`contest-team-status ${getTeamStatusClass(
+                            visibleTeamState.team.status,
+                          )}`}
                         >
-                            <strong>{contest.name}</strong>
-                            <span>{contest.description}</span>
-                            <small>Otwórz stronę konkursu →</small>
-                        </button>
-                    </section>
-                )}
+                          {getTeamStatusLabel(visibleTeamState.team.status)}
+                        </span>
+                      </div>
+                      <div className="contest-team-members">
+                        <h4>Skład drużyny</h4>
+                        {Array.isArray(visibleTeamState.team.members) &&
+                        visibleTeamState.team.members.length > 0 ? (
+                          <ul>
+                            {visibleTeamState.team.members.map((member, index) => {
+                              const memberName = getTeamMemberName(member);
+                              const key =
+                                typeof member?.id === "string"
+                                  ? member.id
+                                  : `${memberName}-${index}`;
 
-                {screen === "tasks" && (
-                    <section className="kc-placeholder">
-                        <div className="kc-placeholder-icon">〈/〉</div>
-                        <h1>Zadania konkursowe</h1>
-                        <p>
-                            Tutaj zostanie podłączony moduł zadań konkursowych,
-                            przygotowywany przez Aleksego.
-                        </p>
+                              return (
+                                <li key={key}>
+                                  <span className="contest-member-avatar" aria-hidden="true">
+                                    {memberName ? getInitials(memberName) : "?"}
+                                  </span>
+                                  <span>{memberName || "Dane członka niedostępne"}</span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        ) : (
+                          <p>Informacje o członkach nie są dostępne.</p>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                {!visibleTeamState.loading &&
+                  !visibleTeamState.error &&
+                  !visibleTeamState.team && (
+                    <p>Nie masz jeszcze drużyny zgłoszonej do tego konkursu.</p>
+                  )}
+              </section>
+            )}
 
-                        <button
-                            className="kc-button kc-button-primary"
-                            onClick={() => changeScreen("contest")}
-                        >
-                            ← Wróć do konkursu
-                        </button>
-                    </section>
-                )}
+            <div className="contest-details-grid">
+              <section className="contest-details-card">
+                <h2>Terminy konkursu</h2>
+                <dl>
+                  <div>
+                    <dt>Rozpoczęcie</dt>
+                    <dd>{formatDate(event.startDate) || "Nie podano"}</dd>
+                  </div>
+                  <div>
+                    <dt>Zakończenie</dt>
+                    <dd>{formatDate(event.endDate) || "Nie podano"}</dd>
+                  </div>
+                  <div>
+                    <dt>Koniec rejestracji</dt>
+                    <dd>{formatDate(event.registrationDeadline) || "Nie podano"}</dd>
+                  </div>
+                </dl>
+              </section>
 
-                {screen === "management" && (
-                    <section className="kc-placeholder">
-                        <div className="kc-placeholder-icon">⚙</div>
-                        <h1>Zarządzanie konkursem</h1>
-                        <p>
-                            Ta sekcja będzie dostępna dla organizatora
-                            lub administratora. Integrację dodamy później.
-                        </p>
+              <section className="contest-details-card">
+                <h2>Informacje organizacyjne</h2>
+                <dl>
+                  <div>
+                    <dt>Kategoria uczestników</dt>
+                    <dd>{getCategoryLabel(event.participantCategory)}</dd>
+                  </div>
+                  <div>
+                    <dt>Maksymalna liczba drużyn</dt>
+                    <dd>{event.maxTeams}</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
 
-                        <button
-                            className="kc-button kc-button-primary"
-                            onClick={() => changeScreen("contest")}
-                        >
-                            ← Wróć do konkursu
-                        </button>
-                    </section>
-                )}
-            </main>
-
-            <footer className="kc-footer">
-                <span>KOALA / Konkurs Matematyczno-Informatyczny</span>
-                <span>Prototyp — dane przykładowe</span>
-            </footer>
-        </div>
-    );
+            {event.participantNotes && (
+              <section className="contest-details-card contest-participant-notes">
+                <h2>Informacje dla uczestników</h2>
+                <p>{event.participantNotes}</p>
+              </section>
+            )}
+          </>
+        )}
+      </div>
+    </AppLayout>
+  );
 }
 
 export default ContestPage;

@@ -26,6 +26,6 @@ export async function getMyTeams() {
     credentials: "include",
   });
 
-  const data = await response.json().catch(() => ([]));
+  const data = await response.json().catch(() => ({}));
   return response.ok ? { ok: true, data } : { ok: false, status: response.status, data };
 }

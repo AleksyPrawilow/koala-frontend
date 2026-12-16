@@ -1,0 +1,250 @@
+.event-tasks-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.event-tasks-back {
+  align-self: flex-start;
+  color: var(--color-primary-text);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.event-tasks-back:hover {
+  text-decoration: underline;
+}
+
+.event-tasks-heading {
+  padding: 26px 28px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #fff 0%, #f0faf4 100%);
+}
+
+.event-tasks-heading h1 {
+  margin: 8px 0;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -0.8px;
+}
+
+.event-tasks-heading p {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.event-task-stage-note {
+  margin: -8px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.event-stage-list {
+  display: grid;
+  gap: 24px;
+}
+
+.event-stage-section {
+  min-width: 0;
+}
+
+.event-stage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 20px;
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+}
+
+.event-stage-heading h2 {
+  margin: 0;
+  color: var(--color-primary-text);
+  font-size: 17px;
+}
+
+.event-stage-heading span {
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.event-stage-tasks {
+  display: grid;
+  gap: 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-task-progress {
+  position: sticky;
+  top: 12px;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 96%);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(8px);
+}
+
+.event-task-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.event-task-progress-label strong {
+  color: var(--color-primary-text);
+  white-space: nowrap;
+}
+
+.event-task-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+}
+
+.event-task-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-primary);
+  transition: width 0.2s ease;
+}
+
+.event-task-progress p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.event-task-card,
+.event-tasks-state {
+  min-width: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.event-task-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.event-task-title > span {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  font-weight: bold;
+}
+
+.event-task-title h2,
+.event-tasks-state h2 {
+  margin: 3px 0 0;
+  font-size: 20px;
+}
+
+.event-task-title h3 {
+  margin: 3px 0 0;
+  font-size: 18px;
+}
+
+.event-task-description {
+  margin: 18px 0 0 44px;
+  color: var(--color-text);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.event-task-description > :first-child {
+  margin-top: 0;
+}
+
+.event-task-description > :last-child {
+  margin-bottom: 0;
+}
+
+.event-task-description h1,
+.event-task-description h2,
+.event-task-description h3 {
+  margin: 20px 0 10px;
+  font-size: 1.2em;
+  letter-spacing: normal;
+}
+
+.event-task-description p,
+.event-task-description ul,
+.event-task-description ol,
+.event-task-description blockquote {
+  margin: 0 0 12px;
+}
+
+.event-task-description ul,
+.event-task-description ol {
+  padding-left: 24px;
+}
+
+.event-task-description blockquote {
+  padding-left: 14px;
+  border-left: 3px solid var(--color-primary-border);
+  color: var(--color-muted);
+}
+
+.event-task-description pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+
+.event-task-description .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+.event-tasks-state h2 {
+  margin: 0 0 8px;
+}
+
+.event-tasks-state p {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.event-tasks-error {
+  border-color: var(--color-error-border);
+  background: var(--color-error-soft);
+}
+
+@media (max-width: 640px) {
+  .event-tasks-heading,
+  .event-task-card,
+  .event-tasks-state {
+    padding: 20px;
+  }
+
+  .event-task-description {
+    margin-left: 0;
+  }
+}
