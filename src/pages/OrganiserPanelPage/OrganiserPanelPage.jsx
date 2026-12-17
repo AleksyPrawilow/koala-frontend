@@ -2,7 +2,70 @@ import { Link, Navigate } from "react-router-dom";
 import AppLayout from "../../components/AppLayout/AppLayout";
 import "./OrganiserPanelPage.css";
 import { loadSessionUser } from "../../utils/sessionUser";
+import { useEffect, useState } from "react";
+import { getEvents } from "../../api/events";
 
+function PublishedEventsList() {
+    const [events, setEvents] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        let active = true;
+
+        async function fetchEvents() {
+            try {
+                const result = await getEvents();
+
+                if (!active) return;
+
+                if (result.ok && Array.isArray(result.data)) {
+                    setEvents(result.data);
+                } else {
+                    setError("Nie udało się pobrać konkursów.");
+                }
+            } catch {
+                if (active) {
+                    setError("Nie można połączyć się z serwerem.");
+                }
+            } finally {
+                if (active) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        fetchEvents();
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    if (loading) {
+        return <p>Pobieranie konkursów...</p>;
+    }
+
+    if (error) {
+        return <p role="alert">{error}</p>;
+    }
+
+    if (events.length === 0) {
+        return <p>Brak opublikowanych konkursów.</p>;
+    }
+
+    return (
+        <ul className="organiser-panel-event-items">
+            {events.map((event) => (
+                <li key={event.id}>
+                    <Link to={`/events/${event.id}`}>
+                        {event.name} →
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    );
+}
 function OrganiserPanelPage() {
     const user = loadSessionUser();
 
@@ -54,8 +117,8 @@ function OrganiserPanelPage() {
                         </Link>
 
                         <div className="organiser-panel-list">
-                            <h3>Lista konkursów</h3>
-                            <p>Lista konkursów nie została jeszcze podłączona.</p>
+                            <h3>Opublikowane konkursy</h3>
+                            <PublishedEventsList />
                         </div>
                     </section>
 
