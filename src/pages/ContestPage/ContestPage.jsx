@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { getEvent } from "../../api/events";
 import { getMyTeams } from "../../api/teams";
@@ -7,6 +7,9 @@ import { ROLES } from "../../constants/roles";
 import { clearSessionUser, loadSessionUser } from "../../utils/sessionUser";
 import { formatDate, getCategoryLabel } from "../HomePage/homeUtils";
 import "./ContestPage.css";
+
+// Loaded only for organisers, because it brings in the Markdown and LaTeX libraries.
+const StageManager = lazy(() => import("./StageManager/StageManager"));
 
 const EVENT_STATUS_LABELS = {
   DRAFT: "Szkic",
@@ -52,6 +55,11 @@ function getInitials(name) {
     .slice(0, 2)
     .map((part) => part[0].toUpperCase())
     .join("") || "?";
+}
+
+/** Same rule as on the server: an administrator, or the organiser who created the event. */
+function canManageTasks(user, event) {
+  return user.role === ROLES.ADMIN || (user.role === ROLES.ORGANISER && event.createdBy === user.id);
 }
 
 function ContestPage() {
@@ -306,6 +314,12 @@ function ContestPage() {
                     <p>Nie masz jeszcze drużyny zgłoszonej do tego konkursu.</p>
                   )}
               </section>
+            )}
+
+            {canManageTasks(user, event) && (
+              <Suspense fallback={<div role="status">Ładowanie etapów i zadań...</div>}>
+                <StageManager key={event.id} eventId={event.id} />
+              </Suspense>
             )}
 
             <div className="contest-details-grid">

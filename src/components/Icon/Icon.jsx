@@ -65,6 +65,7 @@ const PATHS = {
   ),
   check: <path d="m5 12 4.5 4.5L19 7" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  chevronUp: <path d="m6 15 6-6 6 6" />,
   grid: (
     <>
       <rect x="3" y="3" width="7" height="7" rx="1.5" />
