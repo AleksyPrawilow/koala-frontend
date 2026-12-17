@@ -1,0 +1,221 @@
+/* Organiser's section with stages and tasks. Form and button styles come from forms.css. */
+
+.stage-manager h2 {
+  margin-bottom: 6px;
+}
+
+.stage-manager-intro,
+.stage-empty {
+  color: var(--color-muted);
+}
+
+.stage-list,
+.stage-tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.stage-manager > .stage-empty {
+  margin-top: 20px;
+}
+
+/* ---------- stage ---------- */
+
+.stage-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stage-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--color-primary-soft);
+}
+
+.stage-card-header h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.stage-number {
+  flex: none;
+  color: var(--color-primary-text);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.stage-card > .stage-empty {
+  padding: 18px 16px 0;
+}
+
+/* ---------- tasks ---------- */
+
+.stage-tasks > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.stage-task-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  font-weight: bold;
+}
+
+.stage-task-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stage-task-body h4 {
+  margin: 4px 0 8px;
+  font-size: 15px;
+}
+
+.stage-task-description {
+  line-height: 1.6;
+}
+
+.stage-task-description p {
+  margin-bottom: 8px;
+}
+
+.stage-task-description pre,
+.stage-task-description .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.stage-task-check {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+/* ---------- arrows ---------- */
+
+.move-buttons {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.move-buttons button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-primary-text);
+  cursor: pointer;
+}
+
+.move-buttons button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.move-buttons button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- forms ---------- */
+
+.add-task-button {
+  margin: 14px 16px 16px;
+  border-color: var(--color-primary-border);
+  background: var(--color-surface);
+  color: var(--color-primary-text);
+}
+
+.add-task-button:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.add-task-form {
+  padding: 18px 16px;
+  background: var(--color-surface-muted);
+}
+
+.add-task-form h4 {
+  margin: 0 0 16px;
+  font-size: 15px;
+}
+
+.add-task-form .checkbox-label {
+  margin-bottom: 18px;
+}
+
+.add-task-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.add-stage-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.add-stage-form .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* lines the button up with the input, below the label */
+.add-stage-form .btn {
+  margin-top: 25px;
+}
+
+@media (max-width: 640px) {
+  .stage-tasks > li {
+    flex-wrap: wrap;
+  }
+
+  .stage-task-body {
+    flex-basis: calc(100% - 40px);
+  }
+
+  .stage-tasks .move-buttons {
+    margin-left: auto;
+  }
+
+  .add-stage-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-stage-form .btn {
+    margin-top: 0;
+  }
+}

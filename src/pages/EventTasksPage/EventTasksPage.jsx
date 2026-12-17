@@ -1,11 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
-import ReactMarkdown from "react-markdown";
-import rehypeKatex from "rehype-katex";
-import remarkMath from "remark-math";
-import "katex/dist/katex.min.css";
 import { getEventTasks } from "../../api/events";
 import AppLayout from "../../components/AppLayout/AppLayout";
+import TaskDescription from "../../components/TaskDescription/TaskDescription";
 import { ROLES } from "../../constants/roles";
 import { clearSessionUser, loadSessionUser } from "../../utils/sessionUser";
 import "./EventTasksPage.css";
@@ -229,12 +226,7 @@ function EventTasksPage() {
                           <h3>{task.title}</h3>
                         </div>
                         <div className="event-task-description">
-                          <ReactMarkdown
-                            remarkPlugins={[remarkMath]}
-                            rehypePlugins={[rehypeKatex]}
-                          >
-                            {task.description}
-                          </ReactMarkdown>
+                          <TaskDescription>{task.description}</TaskDescription>
                         </div>
                       </li>
                     ))}
