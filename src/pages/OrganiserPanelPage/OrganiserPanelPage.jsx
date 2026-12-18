@@ -1,5 +1,6 @@
 import { Link, Navigate } from "react-router-dom";
 import AppLayout from "../../components/AppLayout/AppLayout";
+import Icon from "../../components/Icon/Icon";
 import "./OrganiserPanelPage.css";
 import { loadSessionUser } from "../../utils/sessionUser";
 import { useEffect, useState } from "react";
@@ -99,8 +100,8 @@ function OrganiserPanelPage() {
                 <div className="organiser-panel-grid">
 
                     <section className="organiser-panel-card">
-                        <div className="organiser-panel-icon">
-                            🏆
+                        <div className="organiser-panel-icon" aria-hidden="true">
+                            <Icon name="trophy" size={28} />
                         </div>
 
                         <h2>Konkursy</h2>
@@ -111,9 +112,9 @@ function OrganiserPanelPage() {
 
                         <Link
                             to="/events/new"
-                            className="organiser-panel-button"
+                            className="btn btn-primary organiser-panel-button"
                         >
-                            + Dodaj konkurs
+                            <Icon name="plus" size={16} /> Dodaj konkurs
                         </Link>
 
                         <div className="organiser-panel-list">
@@ -123,8 +124,8 @@ function OrganiserPanelPage() {
                     </section>
 
                     <section className="organiser-panel-card">
-                        <div className="organiser-panel-icon">
-                            📰
+                        <div className="organiser-panel-icon" aria-hidden="true">
+                            <Icon name="megaphone" size={28} />
                         </div>
 
                         <h2>Aktualności</h2>
@@ -136,9 +137,9 @@ function OrganiserPanelPage() {
 
                         <Link
                             to="/content/new"
-                            className="organiser-panel-button"
+                            className="btn btn-primary organiser-panel-button"
                         >
-                            + Dodaj aktualność
+                            <Icon name="plus" size={16} /> Dodaj aktualność
                         </Link>
 
                         <div className="organiser-panel-list">
