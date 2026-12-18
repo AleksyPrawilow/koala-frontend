@@ -2,13 +2,24 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getCsrfToken } from "../../../api/auth";
 import { getEventTasks } from "../../../api/events";
-import { createStage, createTask, getStages, reorderStages, reorderTasks } from "../../../api/stages";
+import {
+  createStage,
+  createTask,
+  deleteStage,
+  deleteTask,
+  getStages,
+  reorderStages,
+  reorderTasks,
+  updateStage,
+  updateTask,
+} from "../../../api/stages";
 import { clearSessionUser } from "../../../utils/sessionUser";
 
 const CONNECTION_ERROR = "Nie udało się połączyć z serwerem.";
 
 function getErrorMessage(status, fallback) {
   if (status === 403) return "Tylko organizator tego konkursu może zarządzać jego zadaniami.";
+  if (status === 409) return "Nie można usunąć elementu, ponieważ do zadania przesłano już odpowiedzi.";
   return fallback;
 }
 
@@ -140,5 +151,69 @@ export function useStageManager(eventId) {
     );
   }
 
-  return { stages, tasks, loading, loadError, moveError, saving, addStage, addTask, moveStage, moveTask };
+  function editStage(stageId, name) {
+    return save(
+      (token) => updateStage(eventId, stageId, { name }, token),
+      (updated) =>
+        setStages((previous) => previous.map((stage) => (stage.id === updated.id ? updated : stage))),
+      "Nie udało się zmienić nazwy etapu."
+    );
+  }
+
+  function editTask(taskId, task) {
+    return save(
+      (token) => updateTask(eventId, taskId, task, token),
+      (updated) =>
+        setTasks((previous) => previous.map((item) => (item.id === updated.id ? updated : item))),
+      "Nie udało się zapisać zmian w zadaniu."
+    );
+  }
+
+  async function removeTask(taskId) {
+    if (savingRef.current) return;
+    const error = await save(
+      (token) => deleteTask(eventId, taskId, token),
+      () => {
+        setTasks((previous) => previous.filter((task) => task.id !== taskId));
+        setReloadCount((count) => count + 1);
+      },
+      "Nie udało się usunąć zadania."
+    );
+    if (error) {
+      setMoveError(error);
+    }
+  }
+
+  async function removeStage(stageId) {
+    if (savingRef.current) return;
+    const error = await save(
+      (token) => deleteStage(eventId, stageId, token),
+      () => {
+        setStages((previous) => previous.filter((stage) => stage.id !== stageId));
+        setTasks((previous) => previous.filter((task) => task.stageId !== stageId));
+        setReloadCount((count) => count + 1);
+      },
+      "Nie udało się usunąć etapu."
+    );
+    if (error) {
+      setMoveError(error);
+    }
+  }
+
+  return {
+    stages,
+    tasks,
+    loading,
+    loadError,
+    moveError,
+    saving,
+    addStage,
+    addTask,
+    editStage,
+    editTask,
+    moveStage,
+    moveTask,
+    removeTask,
+    removeStage,
+  };
 }

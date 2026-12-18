@@ -6,6 +6,19 @@ import TextField from "../../../components/FormField/TextField";
 
 const INITIAL_TASK = { title: "", description: "", autoCheck: false, expectedAnswer: "" };
 
+function createInitialTask(initialTask) {
+  if (!initialTask) {
+    return INITIAL_TASK;
+  }
+
+  return {
+    title: initialTask.title ?? "",
+    description: initialTask.description ?? "",
+    autoCheck: Boolean(initialTask.autoCheck),
+    expectedAnswer: initialTask.expectedAnswer ?? "",
+  };
+}
+
 function validate(task) {
   const errors = {};
   if (!task.title.trim()) errors.title = "Podaj tytuł zadania.";
@@ -16,11 +29,20 @@ function validate(task) {
   return errors;
 }
 
-function AddTaskForm({ stageId, saving, onAdd, onClose }) {
-  const [task, setTask] = useState(INITIAL_TASK);
+function AddTaskForm({
+  stageId,
+  initialTask = null,
+  heading = "Nowe zadanie",
+  submitLabel = "Zapisz zadanie",
+  saving,
+  onAdd,
+  onSave,
+  onClose,
+}) {
+  const [task, setTask] = useState(() => createInitialTask(initialTask));
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
-  const fieldId = (name) => `${name}-${stageId}`;
+  const fieldId = (name) => `${name}-${initialTask?.id ?? stageId}`;
 
   function setField(name, value) {
     setTask((previous) => ({ ...previous, [name]: value }));
@@ -34,12 +56,13 @@ function AddTaskForm({ stageId, saving, onAdd, onClose }) {
     setServerError("");
     if (Object.keys(validationErrors).length > 0) return;
 
-    const message = await onAdd(stageId, {
+    const payload = {
       title: task.title.trim(),
       description: task.description.trim(),
       autoCheck: task.autoCheck,
       expectedAnswer: task.autoCheck ? task.expectedAnswer.trim() : null,
-    });
+    };
+    const message = onSave ? await onSave(payload) : await onAdd(stageId, payload);
 
     if (message) setServerError(message);
     else onClose();
@@ -47,7 +70,7 @@ function AddTaskForm({ stageId, saving, onAdd, onClose }) {
 
   return (
     <form className="add-task-form" onSubmit={handleSubmit} noValidate>
-      <h4>Nowe zadanie</h4>
+      <h4>{heading}</h4>
 
       <TextField
         id={fieldId("title")}
@@ -104,7 +127,7 @@ function AddTaskForm({ stageId, saving, onAdd, onClose }) {
           Anuluj
         </button>
         <button type="submit" className="btn btn-primary" disabled={saving}>
-          {saving ? "Zapisywanie..." : "Zapisz zadanie"}
+          {saving ? "Zapisywanie..." : submitLabel}
         </button>
       </div>
     </form>
