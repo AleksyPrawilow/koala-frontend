@@ -145,6 +145,106 @@
   cursor: default;
 }
 
+.stage-header-actions,
+.stage-task-actions {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+}
+
+.edit-stage-button,
+.edit-task-button,
+.delete-stage-button,
+.delete-task-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.edit-stage-button,
+.edit-task-button {
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-text);
+}
+
+.edit-stage-button:hover:not(:disabled),
+.edit-task-button:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.delete-stage-button,
+.delete-task-button {
+  border: 1px solid var(--color-error-border);
+  color: var(--color-error);
+}
+
+.delete-stage-button:hover:not(:disabled),
+.delete-task-button:hover:not(:disabled) {
+  background: var(--color-error-soft);
+  border-color: var(--color-error);
+}
+
+.edit-stage-button:disabled,
+.edit-task-button:disabled,
+.delete-stage-button:disabled,
+.delete-task-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.stage-rename-form {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stage-rename-form input {
+  flex: 1;
+  min-width: 180px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.stage-rename-form input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.stage-rename-form .btn {
+  height: 34px;
+  padding: 0 14px;
+}
+
+.stage-rename-error {
+  width: 100%;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--color-error);
+}
+
+.stage-tasks > li.stage-task-edit-item {
+  display: block;
+  padding: 0;
+}
+
 /* ---------- forms ---------- */
 
 .add-task-button {
@@ -206,7 +306,7 @@
     flex-basis: calc(100% - 40px);
   }
 
-  .stage-tasks .move-buttons {
+  .stage-tasks .stage-task-actions {
     margin-left: auto;
   }
 

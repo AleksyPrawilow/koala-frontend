@@ -5,8 +5,22 @@ import "./StageManager.css";
 
 /** Contest page section where the organiser adds and orders stages and their tasks. */
 function StageManager({ eventId }) {
-  const { stages, tasks, loading, loadError, moveError, saving, addStage, addTask, moveStage, moveTask } =
-    useStageManager(eventId);
+  const {
+    stages,
+    tasks,
+    loading,
+    loadError,
+    moveError,
+    saving,
+    addStage,
+    addTask,
+    editStage,
+    editTask,
+    moveStage,
+    moveTask,
+    removeTask,
+    removeStage,
+  } = useStageManager(eventId);
 
   return (
     <section className="contest-details-card stage-manager">
@@ -46,6 +60,10 @@ function StageManager({ eventId }) {
                   onMoveStage={moveStage}
                   onMoveTask={moveTask}
                   onAddTask={addTask}
+                  onEditStage={editStage}
+                  onEditTask={editTask}
+                  onDeleteTask={removeTask}
+                  onDeleteStage={removeStage}
                 />
               ))}
             </ol>
