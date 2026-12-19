@@ -2,6 +2,7 @@ import FieldHint from "../../components/FormField/FieldHint";
 import FieldLabel from "../../components/FormField/FieldLabel";
 import FormField from "../../components/FormField/FormField";
 import Icon from "../../components/Icon/Icon";
+import CreationSuccess from "../../components/CreationSuccess/CreationSuccess";
 import { getUserInitials } from "../../utils/sessionUser";
 import { useCreateTeamForm } from "./useCreateTeamForm";
 import { MAX_MEMBER_NAME_LENGTH, MAX_TEAM_NAME_LENGTH } from "./validation";
@@ -36,6 +37,17 @@ function CreateTeamForm({ eventId }) {
     ? `${captain.firstName ?? ""} ${captain.lastName ?? ""}`.trim() || "Zalogowany uczeń"
     : "Zalogowany uczeń";
   const captainEmail = captain?.email ?? "Dane konta zostaną pobrane z aktywnej sesji";
+
+  if (createdTeam) {
+    return (
+      <CreationSuccess
+        title="Drużyna została zgłoszona"
+        description={`„${createdTeam.name}” została zgłoszona do konkursu.`}
+        to={`/events/${encodeURIComponent(eventId)}`}
+        linkLabel="Przejdź do konkursu"
+      />
+    );
+  }
 
   return (
     <form className="form-card" onSubmit={handleSubmit} noValidate>
@@ -241,13 +253,6 @@ function CreateTeamForm({ eventId }) {
       {serverError && (
         <p className="alert alert-error form-card-alert" role="alert">
           {serverError}
-        </p>
-      )}
-
-      {createdTeam && (
-        <p className="alert alert-success form-card-alert" role="status">
-          Drużyna „{createdTeam.name}” została utworzona! Wysłaliśmy potwierdzenie na Twój adres
-          e-mail.
         </p>
       )}
 

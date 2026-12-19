@@ -2,6 +2,7 @@ import FieldHint from "../../components/FormField/FieldHint";
 import FieldLabel from "../../components/FormField/FieldLabel";
 import FormField from "../../components/FormField/FormField";
 import Icon from "../../components/Icon/Icon";
+import CreationSuccess from "../../components/CreationSuccess/CreationSuccess";
 import CategoryPicker from "./CategoryPicker";
 import FormSection from "./FormSection";
 import { LIMITS } from "./limits";
@@ -12,6 +13,17 @@ function CreateEventForm() {
     useCreateEventForm();
 
   const invalid = (name) => (errors[name] ? "invalid" : undefined);
+
+  if (createdEvent) {
+    return (
+      <CreationSuccess
+        title="Konkurs został utworzony"
+        description={`„${createdEvent.name}” został zapisany jako wersja robocza.`}
+        to={`/events/${encodeURIComponent(createdEvent.id)}`}
+        linkLabel="Przejdź do konkursu"
+      />
+    );
+  }
 
   return (
     <form className="form-card" onSubmit={handleSubmit} noValidate>
@@ -214,12 +226,6 @@ function CreateEventForm() {
       {serverError && (
         <p className="alert alert-error form-card-alert" role="alert">
           {serverError}
-        </p>
-      )}
-
-      {createdEvent && (
-        <p className="alert alert-success form-card-alert" role="status">
-          Konkurs „{createdEvent.name}” został utworzony jako wersja robocza.
         </p>
       )}
 
